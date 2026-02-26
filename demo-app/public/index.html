@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemini Audio Sentiment Analyzer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Gemini Audio Analysis</p>
+          <h1>Speaker Sentiment + Emotion Analyzer</h1>
+          <p class="subhead">
+            Upload an audio file to detect speakers, emotions, tone changes,
+            sentiment, and possible sarcasm.
+          </p>
+        </div>
+        <div class="model">
+          <span>Model</span>
+          <strong id="modelName">gemini-3-flash-preview</strong>
+        </div>
+      </header>
+
+      <section class="card">
+        <form id="analyzeForm">
+          <div class="field">
+            <label for="audio">Audio file</label>
+            <input id="audio" name="audio" type="file" accept="audio/*" required />
+            <small>WAV, MP3, M4A, AAC are commonly supported.</small>
+          </div>
+
+          <div class="field">
+            <label for="language">Language hint (optional)</label>
+            <input id="language" name="language" type="text" placeholder="e.g. English, Tagalog, Spanish" />
+          </div>
+
+          <div class="field">
+            <label for="speakerHint">Speaker hints (optional)</label>
+            <input
+              id="speakerHint"
+              name="speakerHint"
+              type="text"
+              placeholder="e.g. Speaker 1 is Alex, Speaker 2 is Dana"
+            />
+          </div>
+
+          <div class="field">
+            <label for="extraNotes">Extra notes (optional)</label>
+            <textarea
+              id="extraNotes"
+              name="extraNotes"
+              placeholder="Add scenario context or domain details..."
+            ></textarea>
+          </div>
+
+          <button type="submit" id="analyzeBtn">
+            Analyze Audio
+          </button>
+        </form>
+      </section>
+
+      <section id="status" class="status hidden"></section>
+
+      <section id="results" class="results hidden">
+        <div class="card">
+          <h2>Overall Summary</h2>
+          <p id="overallSummary"></p>
+          <div class="pill-group" id="overallSentiment"></div>
+          <div class="pill-group" id="overallToneShifts"></div>
+        </div>
+
+        <div id="speakerCards" class="speaker-grid"></div>
+
+        <div class="card">
+          <div class="raw-header">
+            <h2>Raw JSON</h2>
+            <button type="button" id="copyJson">Copy JSON</button>
+          </div>
+          <pre id="rawJson"></pre>
+        </div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
